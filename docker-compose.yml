@@ -1,0 +1,22 @@
+version: "3.8"
+services:
+  coordinator:
+    build: .
+    command: python coordinator.py
+    ports: ["8000:8000"]
+  triage:
+    build: .
+    command: python triage_agent.py
+    ports: ["8001:8001"]
+  test_runner:
+    build: .
+    command: python test_runner.py
+    ports: ["8002:8002"]
+  canary:
+    build: .
+    command: python canary_agent.py
+    ports: ["8003:8003"]
+  monitor:
+    build: .
+    command: python monitoring_agent.py
+    ports: ["8004:8004"]
